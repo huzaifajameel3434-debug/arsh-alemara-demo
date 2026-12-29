@@ -6,13 +6,13 @@
 <meta property="og:description" content="You have the land and the idea. We design and build the rest.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232e4a2f'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='%23c8f169' font-family='Arial' font-weight='bold'>A</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=70"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
 <style>
 :root{--green:#2e4a2f;--deep:#1d3320;--cream:#f4f1e8;--lime:#c8f169;--ink:#17211a}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;mix-blend-mode:normal;transition:.3s}
-nav.scrolled{background:rgba(244,241,232,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+nav.scrolled{background:rgba(244,241,232,.92);box-shadow:0 1px 0 rgba(0,0,0,.06)}
 .logo{font-weight:900;letter-spacing:.14em;font-size:18px}.logo small{display:block;letter-spacing:0;font-weight:600;font-size:11px;opacity:.65}
 .links{display:flex;gap:34px;font-weight:600;font-size:15px}.links a:hover{opacity:.6}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--deep);font-weight:700;padding:13px 24px;border-radius:99px;border:0;cursor:pointer;font-size:15px;transition:.25s}
@@ -20,9 +20,9 @@ nav.scrolled{background:rgba(244,241,232,.92);backdrop-filter:blur(12px);box-sha
 .btn.dark{background:var(--green);color:#fff}.btn.ghost{background:transparent;border:1.5px solid rgba(23,33,26,.35);color:var(--ink)}
 .burger{display:none;background:none;border:0;font-size:26px;cursor:pointer}
  .hero{min-height:100svh;position:relative;padding:104px 5vw 44px;overflow:hidden;background:#efe9da;cursor:crosshair;touch-action:pan-y}
-.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=85') center 42%/cover;filter:grayscale(1) contrast(1.25) brightness(1.22) sepia(.35);opacity:.55}
+.hero-bg{transform:translateZ(0);position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=70') center 42%/cover;filter:grayscale(1) contrast(1.25) brightness(1.22) sepia(.35);opacity:.55}
 .hero-bg:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(46,74,47,.10) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(46,74,47,.10) 47px 48px),linear-gradient(180deg,rgba(244,241,232,.55),rgba(244,241,232,.08) 45%,rgba(244,241,232,.88))}
-.hero-photo{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=85') center 42%/cover;-webkit-mask-image:var(--mask,radial-gradient(circle 0px at 50% 40%,#000 0,transparent 70%));mask-image:var(--mask,radial-gradient(circle 0px at 50% 40%,#000 0,transparent 70%));pointer-events:none}
+.hero-photo{will-change:mask-image;transform:translateZ(0);position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=70') center 42%/cover;-webkit-mask-image:var(--mask,radial-gradient(circle 0px at 50% 40%,#000 0,transparent 70%));mask-image:var(--mask,radial-gradient(circle 0px at 50% 40%,#000 0,transparent 70%));pointer-events:none}
 .hero-hint{position:absolute;top:96px;right:5vw;z-index:6;background:rgba(29,51,32,.88);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;pointer-events:none}
 .hero-bottom{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:62vh;pointer-events:none}
 .hero-bottom a{pointer-events:auto}
@@ -126,7 +126,7 @@ footer{padding:70px 5vw 34px;overflow:hidden}
 <section class="process" id="process">
 <p style="letter-spacing:.18em;font-weight:700;font-size:13px">HOW WE BUILD YOUR PROJECT</p>
 <div class="tabs" id="tabs"></div>
-<div class="pgrid"><div class="pvisual"><img class="main" id="pmain" alt="Process photo"><img class="over" id="pover" alt="Sketch"></div>
+<div class="pgrid"><div class="pvisual"><img loading="lazy" decoding="async" class="main" id="pmain" alt="Process photo"><img loading="lazy" decoding="async" class="over" id="pover" alt="Sketch"></div>
 <div><h3 id="ptitle"></h3><p id="ptext"></p><div class="bar"><i id="pbar"></i></div><p class="pnum" id="pnum"></p></div></div>
 </section>
 
@@ -148,7 +148,7 @@ footer{padding:70px 5vw 34px;overflow:hidden}
 <p class="small">Website demo concept prepared for presentation. Project names and photos are samples (Unsplash, free licence) and do not depict the firm's actual projects. Business name, address and phone from public listings.</p></footer>
 
 <script>
-const U=id=>`https://images.unsplash.com/${id}?w=1000&q=80`;
+const U=id=>`https://images.unsplash.com/${id}?w=800&q=70`;
 const projects=[
 ["Sample Villa — Al Malqa","Residential · Architecture + Interiors","photo-1512917774080-9991f1c4c750"],
 ["Sample Courtyard House","Residential · Landscape","photo-1600566753086-00f18fb6b3ea"],
@@ -182,16 +182,16 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script><script>
 (function(){var hero=document.getElementById('hero'),photo=document.getElementById('heroPhoto'),pts=[],raf;
-function render(){var now=Date.now();pts=pts.filter(function(p){return now-p.t<1400});
- var mask=pts.map(function(p){var a=Math.max(0,1-(now-p.t)/1400),r=p.r*(0.7+0.5*a);return 'radial-gradient(circle '+r+'px at '+p.x+'px '+p.y+'px, rgba(0,0,0,'+a+') 0%, rgba(0,0,0,'+(a*.85)+') 55%, transparent 72%)'}).join(',');
+function render(){var now=Date.now();pts=pts.filter(function(p){return now-p.t<700});
+ var mask=pts.map(function(p){var a=Math.max(0,1-(now-p.t)/700),r=p.r*(0.7+0.5*a);return 'radial-gradient(circle '+r+'px at '+p.x+'px '+p.y+'px, rgba(0,0,0,'+a+') 0%, rgba(0,0,0,'+(a*.85)+') 55%, transparent 72%)'}).join(',');
  photo.style.setProperty('--mask',mask||'radial-gradient(circle 0px at 50% 40%,#000 0,transparent 70%)');
  if(pts.length)raf=requestAnimationFrame(render)}
-function add(e){var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+var last=0,lx=0,ly=0;function add(e){var n=Date.now();if(n-last<32)return;var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(x-lx,y-ly)<24&&e.type==='pointermove')return;last=n;lx=x;ly=y;
  pts.push({x:x,y:y,r:Math.min(240,Math.max(130,r.width*.16)),t:Date.now()});
- if(pts.length>26)pts.shift();cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+ if(pts.length>10)pts=pts.slice(-10);cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
 hero.addEventListener('pointermove',add);hero.addEventListener('pointerdown',add);
 // intro reveal sweep
-setTimeout(function(){var r=hero.getBoundingClientRect();for(var i=0;i<7;i++)(function(i){setTimeout(function(){pts.push({x:r.width*(.25+.09*i),y:r.height*.38,r:170,t:Date.now()});cancelAnimationFrame(raf);raf=requestAnimationFrame(render)},i*110)})(i)},500);
+setTimeout(function(){var r=hero.getBoundingClientRect();for(var i=0;i<4;i++)(function(i){setTimeout(function(){pts.push({x:r.width*(.25+.09*i),y:r.height*.38,r:170,t:Date.now()});cancelAnimationFrame(raf);raf=requestAnimationFrame(render)},i*110)})(i)},500);
 })();
 </script>
 </body></html>
