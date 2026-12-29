@@ -92,6 +92,67 @@ footer{padding:70px 5vw 34px;overflow:hidden}
  .pgrid,.cta,.sbody-in{grid-template-columns:1fr}.pvisual{min-height:350px}.pvisual .main{height:310px}.pvisual .over{height:250px}
  section{padding:76px 6vw}.card img{height:320px}
 }
+
+/* finest work */
+.fine h2{font-size:clamp(44px,6vw,84px);font-weight:800}
+.fine .head{align-items:flex-start}.fine .arrows button{transition:.3s}.fine .arrows button:hover{transform:scale(1.1) rotate(-8deg);background:var(--lime);color:var(--deep)}
+.rail{display:flex;gap:18px;overflow-x:auto;padding:46px 2px 8px;scrollbar-width:none;cursor:grab;perspective:1200px}
+.rail::-webkit-scrollbar{display:none}.rail.drag{cursor:grabbing}
+.pcard{flex:0 0 min(340px,78vw);height:460px;border-radius:26px;overflow:hidden;position:relative;transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s;box-shadow:0 18px 40px rgba(29,51,32,.14)}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.pcard:hover img{transform:scale(1.08)}
+.pcard .arrow{width:48px;height:48px;font-size:20px;transition:.35s}.pcard:hover .arrow{transform:rotate(45deg) scale(1.12)}
+.pcard.active{box-shadow:0 34px 70px rgba(29,51,32,.3)}
+.fine-meta{text-align:center;margin-top:34px}
+.fine-meta .cat{letter-spacing:.22em;font-size:12px;font-weight:800;opacity:.6;text-transform:uppercase}
+.fine-meta h3{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.03em;margin:8px 0 14px;transition:.3s}
+.fine-count{display:flex;align-items:center;justify-content:center;gap:16px;font-weight:800}
+.fine-count .line{width:150px;height:2px;background:rgba(23,33,26,.18);overflow:hidden;border-radius:9px}
+.fine-count .line i{display:block;height:100%;background:var(--green);transition:width .5s}
+.drag-hint{text-align:center;opacity:.55;font-size:13px;margin-top:14px}
+/* process */
+.process{padding:100px 5vw}
+.proc-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-items:center}
+.proc-visual{position:relative;min-height:520px}
+.proc-card{position:absolute;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.proc-card img{width:100%;height:100%;object-fit:cover}
+.proc-sketch{width:72%;height:470px;left:0;top:36px;transform:rotate(-4deg)}
+.proc-sketch img{filter:grayscale(1) contrast(1.3) brightness(1.15) sepia(.3)}
+.proc-photo{width:56%;height:400px;right:0;top:0;transform:rotate(3deg);border:7px solid var(--cream)}
+.proc-visual:hover .proc-sketch{transform:rotate(-6deg) translateY(-8px)}
+.proc-visual:hover .proc-photo{transform:rotate(5deg) translateY(8px)}
+.proc-copy .kick{letter-spacing:.22em;font-size:12px;font-weight:800;color:var(--lime)}
+.proc-copy h3{font-size:clamp(52px,6vw,84px);letter-spacing:-.03em;margin:16px 0}
+.proc-copy p{font-size:19px;line-height:1.65;opacity:.9;max-width:480px}
+.fade-swap{animation:swap .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* what we do expanding */
+.wwd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.wwd-head h2{font-size:clamp(44px,6vw,84px);font-weight:800}
+.expand{display:flex;gap:14px;height:560px}
+.xpanel{position:relative;border-radius:28px;overflow:hidden;flex:0 0 86px;cursor:pointer;transition:flex .75s cubic-bezier(.65,0,.2,1);min-width:0}
+.xpanel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .6s;filter:grayscale(.7) brightness(.75)}
+.xpanel.active{flex:1 1 auto;cursor:default}
+.xpanel.active img{filter:none;transform:scale(1.03)}
+.xpanel .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(15,28,17,.88))}
+.xpanel .vtext{position:absolute;bottom:26px;left:50%;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;color:#fff;font-weight:800;font-size:19px;letter-spacing:.04em;white-space:nowrap;transition:opacity .3s}
+.xpanel .vnum{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--lime);font-weight:900;display:none}
+.xpanel:not(.active) .vtext{bottom:70px}
+.xpanel:not(.active) .vnum{display:block}
+.xpanel .xcontent{position:absolute;left:38px;right:38px;bottom:38px;color:#fff;opacity:0;transform:translateY(26px);transition:.55s .25s;pointer-events:none}
+.xpanel.active .xcontent{opacity:1;transform:none;pointer-events:auto}
+.xpanel.active .vtext{opacity:0}
+.xcontent .num{color:var(--lime);font-weight:900;letter-spacing:.14em}
+.xcontent h3{font-size:clamp(36px,4vw,56px);letter-spacing:-.02em;margin:8px 0 10px}
+.xcontent p{max-width:460px;line-height:1.6;opacity:.92;margin-bottom:22px}
+.reveal{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:820px){
+ .pcard{height:400px;flex-basis:80vw}
+ .proc-grid{grid-template-columns:1fr}.proc-visual{min-height:400px}.proc-sketch{height:350px}.proc-photo{height:300px}
+ .expand{flex-direction:column;height:auto}.xpanel{flex:0 0 74px;height:74px;transition:flex .6s,height .6s}.xpanel.active{flex:0 0 430px;height:430px}
+ .xpanel .vtext{writing-mode:horizontal-tb;transform:none;left:24px;bottom:24px!important}.xpanel .vnum{left:auto;right:24px;transform:none;bottom:24px}
+ .xcontent{left:24px;right:24px;bottom:24px}
+}
 </style></head><body>
 <nav id="nav"><a class="logo" href="#">ARSH AL EMARA<small>مكتب ارش العمارة للاستشارات الهندسية</small></a>
 <div class="links" id="links"><a href="#studio">Studio</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#services">Services</a></div>
@@ -117,20 +178,26 @@ footer{padding:70px 5vw 34px;overflow:hidden}
 
 <section id="studio"><p class="statement reveal">A home should be <span class="pill">Designed around you</span> drawn around the way you live. That is why we start on your plot, keep <span class="pill dark">One team, start to finish</span> on your project, and stay with you until the last brick is laid. <span class="pill">On-site every week</span></p></section>
 
-<section id="projects" style="padding-top:20px">
-<div class="head reveal"><div><h2>Our finest work</h2><p class="sub">Homes and buildings we have designed and delivered so far, and the ones we are proudest of. <em>Demo concept — project names are samples.</em></p></div>
-<div class="arrows"><button onclick="slide(-1)">←</button><button onclick="slide(1)">→</button></div></div>
-<div class="track" id="track"></div><p class="counter" id="counter">01 / 05</p>
+<section id="projects" class="fine" style="padding-top:20px">
+<div class="head reveal"><div><h2>Our finest work</h2><p class="sub">Homes and buildings we have designed and delivered so far, and the ones we are proudest of.</p></div>
+<div class="arrows"><button onclick="goFine(cur-1)" aria-label="Previous">←</button><button onclick="goFine(cur+1)" aria-label="Next">→</button></div></div>
+<div class="rail reveal" id="rail"></div>
+<div class="fine-meta"><p class="cat" id="fcat"></p><h3 id="fname"></h3>
+<div class="fine-count"><span id="fcur">01</span><span class="line"><i id="fline"></i></span><span>05</span></div>
+<p class="drag-hint">Drag, swipe or use the arrows. Sample project names, replace with your own.</p></div>
 </section>
 
-<section class="process" id="process">
-<p style="letter-spacing:.18em;font-weight:700;font-size:13px">HOW WE BUILD YOUR PROJECT</p>
+<section class="process" id="process"><div class="proc-grid">
+<div class="proc-visual reveal"><div class="proc-card proc-sketch"><img loading="lazy" decoding="async" id="psketch" alt="Sketch"></div><div class="proc-card proc-photo"><img loading="lazy" decoding="async" id="pphoto" alt="Built project"></div></div>
+<div class="proc-copy reveal"><p class="kick">HOW WE BUILD YOUR PROJECT</p>
 <div class="tabs" id="tabs"></div>
-<div class="pgrid"><div class="pvisual"><img loading="lazy" decoding="async" class="main" id="pmain" alt="Process photo"><img loading="lazy" decoding="async" class="over" id="pover" alt="Sketch"></div>
-<div><h3 id="ptitle"></h3><p id="ptext"></p><div class="bar"><i id="pbar"></i></div><p class="pnum" id="pnum"></p></div></div>
-</section>
+<div id="pcopy"><h3 id="ptitle"></h3><p id="ptext"></p></div>
+<div class="bar" style="margin-top:34px"><i id="pbar"></i></div><p class="pnum" id="pnum"></p></div>
+</div></section>
 
-<section class="services" id="services"><h2 class="reveal">What we do</h2><p class="sub reveal" style="margin-bottom:40px">One office for the full journey — from first sketch to final handover.</p><div id="panels"></div></section>
+<section class="services" id="services">
+<div class="wwd-head reveal"><h2>What we do</h2><p class="sub">Pick a service to see what it covers. Not sure what you need yet? Book a site visit and we will advise you on the spot.</p></div>
+<div class="expand reveal" id="expand"></div></section>
 
 <section class="cta" id="book"><div><h2>Planning to build? <em>Let us visit your site.</em></h2>
 <p class="sub" style="color:#dfe8d8">Tell us about your plot or project. We reply with next steps and a site-visit time.</p>
@@ -150,33 +217,53 @@ footer{padding:70px 5vw 34px;overflow:hidden}
 <script>
 const U=id=>`https://images.unsplash.com/${id}?w=800&q=70`;
 const projects=[
-["Sample Villa — Al Malqa","Residential · Architecture + Interiors","photo-1512917774080-9991f1c4c750"],
-["Sample Courtyard House","Residential · Landscape","photo-1600566753086-00f18fb6b3ea"],
-["Sample Family Residence","Residential · Full supervision","photo-1600047509807-ba8f99d2cdde"],
-["Sample Modern Villa","Residential · 3D views","photo-1580587771525-78b9dba3b914"],
-["Sample Interior Fit-Out","Interiors · Renovation","photo-1600210492486-724fe5c67fb0"]];
-track.innerHTML=projects.map(p=>`<article class="card"><img loading="lazy" src="${U(p[2])}" alt="${p[0]}"><span class="arrow">↗</span><div class="meta"><h3>${p[0]}</h3><span>${p[1]}</span></div></article>`).join('');
-function slide(d){track.scrollBy({left:d*540,behavior:'smooth'})}
-track.onscroll=()=>{const i=Math.min(5,Math.round(track.scrollLeft/540)+1);counter.textContent=String(i).padStart(2,'0')+' / 05'};
+["Courtyard Villa","Residential · 2025","photo-1512917774080-9991f1c4c750"],
+["Family Residence","Residential · 2024","photo-1600047509807-ba8f99d2cdde"],
+["Modern Villa","Residential · 2025","photo-1580587771525-78b9dba3b914"],
+["Garden House","Landscape · 2023","photo-1600566753086-00f18fb6b3ea"],
+["Market Hall Pavilion","Civic · 2023","photo-1487958449943-2429e8be8625"]];
+rail.innerHTML=projects.map((p,i)=>`<article class="pcard" data-i="${i}"><img loading="lazy" decoding="async" draggable="false" src="${U(p[2])}" alt="${p[0]}"><span class="arrow">↗</span></article>`).join('');
+let cur=0;
+function goFine(i){cur=Math.max(0,Math.min(4,i));
+ document.querySelectorAll('.pcard').forEach((c,j)=>c.classList.toggle('active',j===cur));
+ const card=rail.children[cur];rail.scrollTo({left:card.offsetLeft-rail.offsetLeft-10,behavior:'smooth'});
+ fcat.textContent=projects[cur][1];fname.textContent=projects[cur][0];
+ fname.classList.remove('fade-swap');void fname.offsetWidth;fname.classList.add('fade-swap');
+ fcur.textContent=String(cur+1).padStart(2,'0');fline.style.width=((cur+1)/5*100)+'%'}
+document.querySelectorAll('.pcard').forEach(c=>{
+ c.addEventListener('click',()=>goFine(+c.dataset.i));
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg) translateY(-6px)`});
+ c.addEventListener('pointerleave',()=>c.style.transform='')});
+let down=false,sx=0,sl=0,moved=false;
+rail.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;rail.scrollLeft=sl-dx});
+addEventListener('pointerup',()=>{if(!down)return;down=false;rail.classList.remove('drag');
+ const i=Math.round(rail.scrollLeft/358);goFine(i)});
+goFine(4);
 const steps=[
-["Sketch","We walk your plot with you and sketch the first ideas by hand, around light, privacy and the way your family lives.","photo-1503387837-b154d5074bd2","photo-1503387762-592deb58ef4e"],
-["Develop","Plans, 3D views and a model, so you can see your building and change it before a single brick is laid.","photo-1600585154340-be6161a56a0c","photo-1487958449943-2429e8be8625"],
+["Sketch","We visit your plot, listen to how you want to live and what you can spend, and sketch the first ideas by hand.","photo-1503387837-b154d5074bd2","photo-1600585154340-be6161a56a0c"],
+["Develop","Plans, 3D views and a model, so you can see your building and change it before a single brick is laid.","photo-1487958449943-2429e8be8625","photo-1512917774080-9991f1c4c750"],
 ["Detail","Working drawings, materials and permits — every detail resolved on paper before it reaches the site.","photo-1497366216548-37526070297c","photo-1600607687939-ce8a6c25118c"],
-["Build","Weekly site supervision until handover, so what was drawn is exactly what gets built.","photo-1512917774080-9991f1c4c750","photo-1600566753086-00f18fb6b3ea"]];
+["Build","Weekly site supervision until handover, so what was drawn is exactly what gets built.","photo-1541888946425-d81bb19240f5","photo-1600566753086-00f18fb6b3ea"]];
 tabs.innerHTML=steps.map((s,i)=>`<button onclick="step(${i})">${s[0]}</button>`).join('');
 function step(i){[...tabs.children].forEach((b,j)=>b.classList.toggle('on',i===j));
- ptitle.textContent=steps[i][0];ptext.textContent=steps[i][1];pmain.src=U(steps[i][2]);pover.src=U(steps[i][3]);
+ ptitle.textContent=steps[i][0];ptext.textContent=steps[i][1];
+ psketch.src=U(steps[i][2]);pphoto.src=U(steps[i][3]);
+ pcopy.classList.remove('fade-swap');void pcopy.offsetWidth;pcopy.classList.add('fade-swap');
  pbar.style.width=((i+1)/4*100)+'%';pnum.textContent='0'+(i+1)+' / 04'}
-step(1);
+step(0);
 const services=[
-["Architecture","Villas, residential and commercial buildings designed for Riyadh plots, Saudi building code and municipal approval.","photo-1487958449943-2429e8be8625"],
-["Interiors","Living spaces, majlis and workplaces finished in materials that age well and feel calm.","photo-1600607687939-ce8a6c25118c"],
-["Landscape","Courtyards, gardens and outdoor rooms that make the plot feel twice its size.","photo-1600566753086-00f18fb6b3ea"],
-["Renovation","We re-plan and refresh existing homes without losing what already works.","photo-1600210492486-724fe5c67fb0"],
-["3D Views","Photoreal views of your project before construction, so decisions are easy.","photo-1512917774080-9991f1c4c750"]];
-panels.innerHTML=services.map((s,i)=>`<div class="panel${i===0?' open':''}"><button class="shead" onclick="this.parentElement.classList.toggle('open');fit()"><h3>${s[0]}</h3><span>+</span></button><div class="sbody"><div class="sbody-in"><p>${s[1]}</p><img loading="lazy" src="${U(s[2])}" alt="${s[0]}"></div></div></div>`).join('');
-function fit(){document.querySelectorAll('.panel').forEach(p=>{const b=p.querySelector('.sbody');b.style.maxHeight=p.classList.contains('open')?b.scrollHeight+'px':'0'})}
-fit();addEventListener('resize',fit);
+["Architecture","New homes, villas and buildings designed around your plot, your family and your budget.","Plan a new build","photo-1487958449943-2429e8be8625"],
+["Interiors","Living spaces, majlis and workplaces finished in materials that age well and feel calm.","Design my interior","photo-1600607687939-ce8a6c25118c"],
+["Landscape","Courtyards, gardens and outdoor rooms that make the plot feel twice its size.","Plan my garden","photo-1600566753086-00f18fb6b3ea"],
+["Renovation","We re-plan and refresh existing homes without losing what already works.","Renovate my home","photo-1600210492486-724fe5c67fb0"],
+["3D Views","Photoreal views of your project before construction, so every decision is easy.","See it in 3D","photo-1512917774080-9991f1c4c750"]];
+expand.innerHTML=services.map((s,i)=>`<article class="xpanel${i===0?' active':''}" onclick="openPanel(${i})">
+<img loading="lazy" decoding="async" src="${U(s[3])}" alt="${s[0]}"><div class="shade"></div>
+<span class="vtext">${s[0]}</span><span class="vnum">0${i+1}</span>
+<div class="xcontent"><p class="num">0${i+1} / 05</p><h3>${s[0]}</h3><p>${s[1]}</p><a class="btn" href="#book">${s[2]} →</a></div></article>`).join('');
+function openPanel(i){document.querySelectorAll('.xpanel').forEach((p,j)=>p.classList.toggle('active',i===j))}
+
 addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
