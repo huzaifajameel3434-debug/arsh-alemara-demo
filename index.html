@@ -6,7 +6,7 @@
 <meta property="og:description" content="You have the land and the idea. We design and build the rest.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232e4a2f'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='%23c8f169' font-family='Arial' font-weight='bold'>A</text></svg>">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=70"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=70"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1503387837-b154d5074bd2?w=800&q=70"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=70"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&q=70"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=70"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=70"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=70"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=70"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=70"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
 <style>
 :root{--green:#2e4a2f;--deep:#1d3320;--cream:#f4f1e8;--lime:#c8f169;--ink:#17211a}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
@@ -261,8 +261,17 @@ body.pl-lock{overflow:hidden}
 
 .lang-btn{border:2px solid #14231a;background:#fff;border-radius:99px;padding:9px 16px;font-weight:900;cursor:pointer}
 html[dir=rtl] body{font-family:'Segoe UI',Tahoma,Arial,sans-serif}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 12px 30px #0004;animation:waPulse 2s infinite}
-@keyframes waPulse{0%{box-shadow:0 0 0 0 #25d36666}70%{box-shadow:0 0 0 16px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.proc-visual,.proc-card,.proc-card img{opacity:1!important;visibility:visible!important;clip-path:none!important}
+.proc-visual{transform:none!important}
+#pbar{transition:none!important}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:90;height:60px;min-width:60px;border-radius:99px;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;gap:0;padding:0 16px;text-decoration:none;box-shadow:0 14px 34px rgba(18,140,80,.45),inset 0 1px 0 #ffffff55;transition:gap .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.wa-float:before{content:"";position:absolute;inset:0;border-radius:99px;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:waPulse 2s infinite;pointer-events:none}
+.wa-float svg{width:31px;height:31px;flex:0 0 auto;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.wa-float .wa-label{max-width:0;overflow:hidden;white-space:nowrap;font-weight:800;font-size:15px;opacity:0;transition:max-width .4s cubic-bezier(.22,1,.36,1),opacity .3s}
+.wa-float:hover,.wa-float:focus-visible{gap:10px;transform:translateY(-3px) scale(1.03);box-shadow:0 20px 42px rgba(18,140,80,.55),inset 0 1px 0 #ffffff66;outline:none}
+.wa-float:hover .wa-label,.wa-float:focus-visible .wa-label{max-width:170px;opacity:1}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 17px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:520px){.wa-float{right:14px;bottom:14px;height:56px;min-width:56px;padding:0 13px}.wa-float svg{width:29px;height:29px}}
 .feat{padding:70px 6vw}.feat h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em;margin:0 0 12px}.feat .sub{opacity:.75;max-width:640px;line-height:1.6}
 .ba{position:relative;border-radius:24px;overflow:hidden;height:min(62vw,520px);touch-action:none;user-select:none}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -318,7 +327,7 @@ html[dir=rtl] body{font-family:'Segoe UI',Tahoma,Arial,sans-serif}
 </section>
 
 <section class="process" id="process"><div class="proc-grid">
-<div class="proc-visual reveal"><div class="proc-card proc-sketch"><img loading="lazy" decoding="async" id="psketch" alt="Sketch"></div><div class="proc-card proc-photo"><img loading="lazy" decoding="async" id="pphoto" alt="Built project"></div></div>
+<div class="proc-visual"><div class="proc-card proc-sketch"><img src="https://images.unsplash.com/photo-1503387837-b154d5074bd2?w=800&q=70" loading="eager" fetchpriority="high" decoding="async" id="psketch" alt="Sketch"></div><div class="proc-card proc-photo"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=70" loading="eager" fetchpriority="high" decoding="async" id="pphoto" alt="Built project"></div></div>
 <div class="proc-copy reveal"><p class="kick" data-ar="كيف نبني مشروعك">HOW WE BUILD YOUR PROJECT</p>
 <div class="tabs" id="tabs"></div>
 <div id="pcopy"><h3 id="ptitle"></h3><p id="ptext"></p></div>
@@ -417,7 +426,7 @@ const steps=[
 ["Build","Weekly site supervision until handover, so what was drawn is exactly what gets built.","photo-1541888946425-d81bb19240f5","photo-1600566753086-00f18fb6b3ea"]];
 tabs.innerHTML=steps.map((s,i)=>`<button type="button" onclick="step(${i},true)">${s[0]}</button>`).join('');
 let procI=0,procStart=performance.now(),procPaused=false,procVisible=true,procElapsed=0;
-const PROC_MS=5000,procSec=document.getElementById('process'),procVisual=document.querySelector('.proc-visual');
+const PROC_MS=20000,procSec=document.getElementById('process'),procVisual=document.querySelector('.proc-visual');
 function step(i,manual){procI=((i%4)+4)%4;procElapsed=0;procStart=performance.now();
  [...tabs.children].forEach((b,j)=>{b.classList.toggle('on',procI===j);b.setAttribute('aria-pressed',procI===j)});
  ptitle.textContent=steps[procI][0];ptext.textContent=steps[procI][1];
@@ -438,6 +447,7 @@ procSec.addEventListener('touchend',()=>setTimeout(()=>procPause(false),1200),{p
 procSec.addEventListener('focusin',()=>procPause(true));
 procSec.addEventListener('focusout',()=>procPause(false));
 new IntersectionObserver(es=>{procVisible=es[0].isIntersecting;if(procVisible)procStart=performance.now()-procElapsed},{threshold:.25}).observe(procSec);
+steps.forEach(st=>{[st[2],st[3]].forEach(id=>{const im=new Image();im.src=U(id)})});
 step(0);requestAnimationFrame(procTick);
 const services=[
 ["Architecture","New homes, villas and buildings designed around your plot, your family and your budget.","Plan a new build","photo-1487958449943-2429e8be8625"],
@@ -544,18 +554,13 @@ if(desktop){
   scrollTrigger:{trigger:'#projects',start:'top 75%'}});
 }
 
-// process cards rotate in + scrub parallax
-gsap.from('.proc-sketch',{x:-160,rotate:-16,opacity:0,duration:1.3,ease:'power3.out',
- scrollTrigger:{trigger:'#process',start:'top 70%'}});
-gsap.from('.proc-photo',{x:160,y:80,rotate:14,opacity:0,duration:1.3,delay:.15,ease:'power3.out',
- scrollTrigger:{trigger:'#process',start:'top 70%'}});
-gsap.to('.proc-sketch',{y:-46,ease:'none',scrollTrigger:{trigger:'#process',start:'top bottom',end:'bottom top',scrub:true}});
-gsap.to('.proc-photo',{y:46,ease:'none',scrollTrigger:{trigger:'#process',start:'top bottom',end:'bottom top',scrub:true}});
+// process cards: always visible (no GSAP hide/scrub — tilted cards show immediately)
+gsap.set('.proc-visual,.proc-card,.proc-card img',{clearProps:'opacity,visibility,clipPath,x,y'});
 
 // what-we-do panels stagger + image clip reveal
 gsap.from('.xpanel',{y:110,opacity:0,rotate:2,duration:1,stagger:.13,ease:'power3.out',
  scrollTrigger:{trigger:'#services',start:'top 72%'}});
-document.querySelectorAll('.xpanel img,.proc-card img').forEach(img=>{
+document.querySelectorAll('.xpanel img').forEach(img=>{
  gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.2,ease:'power4.inOut',
   scrollTrigger:{trigger:img,start:'top 92%'}});
 });
@@ -707,7 +712,7 @@ document.querySelectorAll('nav .links a[href^="#"]').forEach(function(a){
 });
 })();
 </script>
-<a class="wa-float" href="https://wa.me/966508899153?text=Hello%20Arsh%20Al%20Emara%2C%20I%20want%20to%20book%20a%20site%20visit" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a class="wa-float" href="https://wa.me/966508899153?text=Hello%20Arsh%20Al%20Emara%2C%20I%20want%20to%20book%20a%20site%20visit" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.003 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.47 1.71 6.42L3.2 28.8l6.56-1.72a12.76 12.76 0 0 0 6.24 1.59c7.06 0 12.8-5.74 12.8-12.8S23.06 3.2 16.003 3.2zm0 23.37a10.55 10.55 0 0 1-5.38-1.47l-.39-.23-3.99 1.05 1.07-3.89-.25-.4a10.54 10.54 0 0 1-1.62-5.63c0-5.82 4.74-10.56 10.56-10.56S26.56 10.18 26.56 16 21.82 26.57 16 26.57zm5.79-7.9c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1.01 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.19-.19-.32-.02-.49.14-.65.14-.14.32-.37.47-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.72-.98-2.36-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.46 5.48 4.85.77.33 1.37.53 1.83.68.77.24 1.47.21 2.03.13.62-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.21-.61-.37z"/></svg><span class="wa-label">Chat on WhatsApp</span></a>
 <script>
 // i18n toggle
 let curLang='en';
