@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arsh Al Emara Engineering Consultancy — Riyadh | مكتب ارش العمارة</title>
+<meta name="description" content="Engineering consultancy in Riyadh. You have the land and the idea. We design and build the rest. Demo concept website.">
+<meta property="og:title" content="Arsh Al Emara — Engineering Consultancy, Riyadh">
+<meta property="og:description" content="You have the land and the idea. We design and build the rest.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232e4a2f'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='%23c8f169' font-family='Arial' font-weight='bold'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2e4a2f;--deep:#1d3320;--cream:#f4f1e8;--lime:#c8f169;--ink:#17211a}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;mix-blend-mode:normal;transition:.3s}
+nav.scrolled{background:rgba(244,241,232,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.logo{font-weight:900;letter-spacing:.14em;font-size:18px}.logo small{display:block;letter-spacing:0;font-weight:600;font-size:11px;opacity:.65}
+.links{display:flex;gap:34px;font-weight:600;font-size:15px}.links a:hover{opacity:.6}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--deep);font-weight:700;padding:13px 24px;border-radius:99px;border:0;cursor:pointer;font-size:15px;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(46,74,47,.25)}
+.btn.dark{background:var(--green);color:#fff}.btn.ghost{background:transparent;border:1.5px solid rgba(23,33,26,.35);color:var(--ink)}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+ .hero{min-height:100svh;position:relative;padding:104px 5vw 44px;overflow:hidden;background:#efe9da;cursor:crosshair;touch-action:pan-y}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=85') center 42%/cover;filter:grayscale(1) contrast(1.25) brightness(1.22) sepia(.35);opacity:.55}
+.hero-bg:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(46,74,47,.10) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(46,74,47,.10) 47px 48px),linear-gradient(180deg,rgba(244,241,232,.55),rgba(244,241,232,.08) 45%,rgba(244,241,232,.88))}
+.hero-photo{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=85') center 42%/cover;-webkit-mask-image:var(--mask,radial-gradient(circle 0px at 50% 40%,#000 0,transparent 70%));mask-image:var(--mask,radial-gradient(circle 0px at 50% 40%,#000 0,transparent 70%));pointer-events:none}
+.hero-hint{position:absolute;top:96px;right:5vw;z-index:6;background:rgba(29,51,32,.88);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;pointer-events:none}
+.hero-bottom{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:62vh;pointer-events:none}
+.hero-bottom a{pointer-events:auto}
+.hero .kicker{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--green)}
+.hero h1{font-size:clamp(36px,4.6vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:800;max-width:720px;margin:14px 0 16px;color:var(--deep);text-shadow:0 2px 30px rgba(244,241,232,.9)}
+.hero h1 em{font-family:Fraunces,serif;font-weight:500}
+.hero p.sub2{max-width:480px;font-size:16px;line-height:1.55;opacity:.85}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero-stats{text-align:right;flex:none;padding-bottom:6px}
+.hero-stats .big{font-size:44px;font-weight:900;letter-spacing:-.03em;color:var(--deep)}
+.hero-stats .big span{color:#7dbb2e}
+.hero-stats p{font-size:13px;font-weight:700;opacity:.8;line-height:1.6;margin-top:6px}
+.rating{margin-top:14px;font-weight:600;font-size:13px}.rating b{background:var(--green);color:var(--lime);padding:5px 12px;border-radius:99px}
+section{padding:110px 5vw}
+.statement{font-size:clamp(30px,4.6vw,62px);font-weight:750;line-height:1.18;letter-spacing:-.02em;max-width:1150px}
+.pill{display:inline-block;background:var(--lime);color:var(--deep);font-size:.42em;font-weight:700;padding:.45em 1.1em;border-radius:99px;vertical-align:middle;transform:rotate(-2deg);margin:0 .2em}
+.pill.dark{background:var(--green);color:#fff;transform:rotate(1.5deg)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.03em;line-height:1.05}
+.sub{opacity:.72;max-width:460px;line-height:1.55;margin-top:12px}
+.arrows{display:flex;gap:10px}.arrows button{width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(23,33,26,.3);background:transparent;font-size:20px;cursor:pointer}
+.arrows button:last-child{background:var(--ink);color:#fff}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 0 10px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;flex:0 0 min(520px,86vw);position:relative;border-radius:28px;overflow:hidden}
+.card img{height:380px;width:100%;object-fit:cover;transition:.6s}.card:hover img{transform:scale(1.05)}
+.card .meta{position:absolute;inset:auto 0 0;padding:70px 26px 24px;background:linear-gradient(transparent,rgba(15,25,17,.85));color:#fff}
+.card .meta h3{font-size:26px}.card .meta span{opacity:.85;font-size:14px}
+.arrow{position:absolute;top:20px;right:20px;width:52px;height:52px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:22px;color:var(--deep);font-weight:800}
+.counter{font-weight:700;opacity:.6;margin-top:14px}
+.process{background:var(--green);color:#eef3e6;border-radius:44px;margin:0 2vw}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.tabs button{padding:11px 22px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.pgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center}
+.pvisual{position:relative;min-height:440px}
+.pvisual img{position:absolute;border-radius:26px;object-fit:cover;box-shadow:0 34px 70px rgba(0,0,0,.35);transition:.5s}
+.pvisual .main{width:78%;height:400px;left:0;top:30px;transform:rotate(-3deg)}
+.pvisual .over{width:52%;height:320px;right:0;top:0;transform:rotate(4deg);border:6px solid var(--cream)}
+.pgrid h3{font-size:clamp(40px,5vw,68px);letter-spacing:-.02em}
+.pgrid p{line-height:1.65;opacity:.88;font-size:18px;margin:18px 0;max-width:480px}
+.bar{height:3px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;background:var(--lime);transition:.5s}
+.pnum{margin-top:12px;font-weight:700;opacity:.8}
+.services .panel{border-top:1.5px solid rgba(23,33,26,.16);padding:8px 0}
+.shead{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:26px 4px;cursor:pointer;text-align:left}
+.shead h3{font-size:clamp(26px,3.6vw,44px);letter-spacing:-.02em}
+.shead span{width:46px;height:46px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:22px;flex:none;transition:.3s}
+.panel.open .shead span{transform:rotate(45deg)}
+.sbody{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.sbody-in{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:6px 4px 34px;align-items:center}
+.sbody img{height:280px;width:100%;object-fit:cover;border-radius:24px}
+.sbody p{line-height:1.65;opacity:.82;font-size:17px}
+.cta{background:var(--deep);color:#eef3e6;border-radius:44px;margin:0 2vw 2vw;display:grid;grid-template-columns:1.1fr 1fr;gap:6vw}
+.cta h2 em{font-family:Fraunces,serif;font-weight:500;color:var(--lime)}
+form{display:grid;gap:14px}input,select,textarea{width:100%;padding:16px 18px;border-radius:16px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;font:inherit}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.55)}select option{color:#111}
+footer{padding:70px 5vw 34px;overflow:hidden}
+.watermark{font-size:clamp(52px,11vw,170px);font-weight:900;letter-spacing:-.03em;line-height:.95;color:transparent;-webkit-text-stroke:1.5px rgba(46,74,47,.4);white-space:nowrap}
+.fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin:36px 0;line-height:1.7}
+.small{font-size:13px;opacity:.62;line-height:1.6}
+.reveal{opacity:0;transform:translateY(36px);transition:.8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){
+ .links{display:none;position:absolute;top:74px;left:5vw;right:5vw;background:var(--cream);border-radius:20px;padding:22px;flex-direction:column;box-shadow:0 24px 50px rgba(0,0,0,.16)}
+ .links.open{display:flex}.burger{display:block}nav .btn{display:none}
+ .hero{padding-top:92px}.hero-hint{top:82px;font-size:12px}.hero-bottom{flex-direction:column;align-items:flex-start;margin-top:48vh}.hero-stats{text-align:left}
+ .pgrid,.cta,.sbody-in{grid-template-columns:1fr}.pvisual{min-height:350px}.pvisual .main{height:310px}.pvisual .over{height:250px}
+ section{padding:76px 6vw}.card img{height:320px}
+}
+</style></head><body>
+<nav id="nav"><a class="logo" href="#">ARSH AL EMARA<small>مكتب ارش العمارة للاستشارات الهندسية</small></a>
+<div class="links" id="links"><a href="#studio">Studio</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#services">Services</a></div>
+<a class="btn" href="#book">Book a site visit</a><button class="burger" onclick="document.getElementById('links').classList.toggle('open')">☰</button></nav>
+
+<header class="hero" id="hero">
+<div class="hero-bg"></div><div class="hero-photo" id="heroPhoto"></div>
+<div class="hero-hint">✦ Move / tap to reveal the build</div>
+<div class="hero-bottom">
+<div>
+<p class="kicker">Engineering Consultancy · Riyadh</p>
+<h1>You have the land and the idea. <em>We design and build the rest.</em></h1>
+<p class="sub2">Arsh Al Emara — architecture, interiors and supervision, drawn around the way you live and work.</p>
+<div class="cta-row"><a class="btn dark" href="#book">Book a site visit →</a><a class="btn ghost" href="#projects">Explore projects</a></div>
+</div>
+<div class="hero-stats">
+<div class="big">★5.0<span>.</span></div>
+<p>32 Google reviews<br>Dhahrat Laban, Riyadh<br>مكتب ارش العمارة للاستشارات الهندسية</p>
+<p class="rating"><b>Demo concept</b></p>
+</div>
+</div>
+</header>
+
+<section id="studio"><p class="statement reveal">A home should be <span class="pill">Designed around you</span> drawn around the way you live. That is why we start on your plot, keep <span class="pill dark">One team, start to finish</span> on your project, and stay with you until the last brick is laid. <span class="pill">On-site every week</span></p></section>
+
+<section id="projects" style="padding-top:20px">
+<div class="head reveal"><div><h2>Our finest work</h2><p class="sub">Homes and buildings we have designed and delivered so far, and the ones we are proudest of. <em>Demo concept — project names are samples.</em></p></div>
+<div class="arrows"><button onclick="slide(-1)">←</button><button onclick="slide(1)">→</button></div></div>
+<div class="track" id="track"></div><p class="counter" id="counter">01 / 05</p>
+</section>
+
+<section class="process" id="process">
+<p style="letter-spacing:.18em;font-weight:700;font-size:13px">HOW WE BUILD YOUR PROJECT</p>
+<div class="tabs" id="tabs"></div>
+<div class="pgrid"><div class="pvisual"><img class="main" id="pmain" alt="Process photo"><img class="over" id="pover" alt="Sketch"></div>
+<div><h3 id="ptitle"></h3><p id="ptext"></p><div class="bar"><i id="pbar"></i></div><p class="pnum" id="pnum"></p></div></div>
+</section>
+
+<section class="services" id="services"><h2 class="reveal">What we do</h2><p class="sub reveal" style="margin-bottom:40px">One office for the full journey — from first sketch to final handover.</p><div id="panels"></div></section>
+
+<section class="cta" id="book"><div><h2>Planning to build? <em>Let us visit your site.</em></h2>
+<p class="sub" style="color:#dfe8d8">Tell us about your plot or project. We reply with next steps and a site-visit time.</p>
+<p style="margin-top:28px;line-height:1.8">📍 3142 Asir St, Dhahrat Laban, Riyadh 13782<br>📞 <a href="tel:+966508899153">+966 50 889 9153</a></p></div>
+<form onsubmit="event.preventDefault();this.innerHTML='<h3 style=font-size:28px>Shukran! ✓</h3><p style=opacity:.85>Your request is noted in this demo. In the live site it reaches the office on WhatsApp instantly.</p>'">
+<input required placeholder="Your name"><input required placeholder="Phone / WhatsApp" type="tel">
+<select><option>New villa / home</option><option>Commercial building</option><option>Interior design</option><option>Renovation</option><option>Supervision only</option></select>
+<textarea rows="3" placeholder="Tell us about your plot or project…"></textarea>
+<button class="btn" type="submit">Book a site visit →</button></form></section>
+
+<footer><div class="watermark">ARSH AL EMARA</div>
+<div class="fgrid"><div><b>Arsh Al Emara Engineering Consultancy</b><br>مكتب ارش العمارة للاستشارات الهندسية<br>3142 Asir St, Dhahrat Laban, Riyadh 13782, Saudi Arabia</div>
+<div><a href="#studio">Studio</a><br><a href="#projects">Projects</a><br><a href="#process">Process</a><br><a href="#services">Services</a></div>
+<div><a href="tel:+966508899153">+966 50 889 9153</a><br><a href="https://www.google.com/maps/search/?api=1&query=24.6343676,46.5557547" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div>
+<p class="small">Website demo concept prepared for presentation. Project names and photos are samples (Unsplash, free licence) and do not depict the firm's actual projects. Business name, address and phone from public listings.</p></footer>
+
+<script>
+const U=id=>`https://images.unsplash.com/${id}?w=1000&q=80`;
+const projects=[
+["Sample Villa — Al Malqa","Residential · Architecture + Interiors","photo-1512917774080-9991f1c4c750"],
+["Sample Courtyard House","Residential · Landscape","photo-1600566753086-00f18fb6b3ea"],
+["Sample Family Residence","Residential · Full supervision","photo-1600047509807-ba8f99d2cdde"],
+["Sample Modern Villa","Residential · 3D views","photo-1580587771525-78b9dba3b914"],
+["Sample Interior Fit-Out","Interiors · Renovation","photo-1600210492486-724fe5c67fb0"]];
+track.innerHTML=projects.map(p=>`<article class="card"><img loading="lazy" src="${U(p[2])}" alt="${p[0]}"><span class="arrow">↗</span><div class="meta"><h3>${p[0]}</h3><span>${p[1]}</span></div></article>`).join('');
+function slide(d){track.scrollBy({left:d*540,behavior:'smooth'})}
+track.onscroll=()=>{const i=Math.min(5,Math.round(track.scrollLeft/540)+1);counter.textContent=String(i).padStart(2,'0')+' / 05'};
+const steps=[
+["Sketch","We walk your plot with you and sketch the first ideas by hand, around light, privacy and the way your family lives.","photo-1503387837-b154d5074bd2","photo-1503387762-592deb58ef4e"],
+["Develop","Plans, 3D views and a model, so you can see your building and change it before a single brick is laid.","photo-1600585154340-be6161a56a0c","photo-1487958449943-2429e8be8625"],
+["Detail","Working drawings, materials and permits — every detail resolved on paper before it reaches the site.","photo-1497366216548-37526070297c","photo-1600607687939-ce8a6c25118c"],
+["Build","Weekly site supervision until handover, so what was drawn is exactly what gets built.","photo-1512917774080-9991f1c4c750","photo-1600566753086-00f18fb6b3ea"]];
+tabs.innerHTML=steps.map((s,i)=>`<button onclick="step(${i})">${s[0]}</button>`).join('');
+function step(i){[...tabs.children].forEach((b,j)=>b.classList.toggle('on',i===j));
+ ptitle.textContent=steps[i][0];ptext.textContent=steps[i][1];pmain.src=U(steps[i][2]);pover.src=U(steps[i][3]);
+ pbar.style.width=((i+1)/4*100)+'%';pnum.textContent='0'+(i+1)+' / 04'}
+step(1);
+const services=[
+["Architecture","Villas, residential and commercial buildings designed for Riyadh plots, Saudi building code and municipal approval.","photo-1487958449943-2429e8be8625"],
+["Interiors","Living spaces, majlis and workplaces finished in materials that age well and feel calm.","photo-1600607687939-ce8a6c25118c"],
+["Landscape","Courtyards, gardens and outdoor rooms that make the plot feel twice its size.","photo-1600566753086-00f18fb6b3ea"],
+["Renovation","We re-plan and refresh existing homes without losing what already works.","photo-1600210492486-724fe5c67fb0"],
+["3D Views","Photoreal views of your project before construction, so decisions are easy.","photo-1512917774080-9991f1c4c750"]];
+panels.innerHTML=services.map((s,i)=>`<div class="panel${i===0?' open':''}"><button class="shead" onclick="this.parentElement.classList.toggle('open');fit()"><h3>${s[0]}</h3><span>+</span></button><div class="sbody"><div class="sbody-in"><p>${s[1]}</p><img loading="lazy" src="${U(s[2])}" alt="${s[0]}"></div></div></div>`).join('');
+function fit(){document.querySelectorAll('.panel').forEach(p=>{const b=p.querySelector('.sbody');b.style.maxHeight=p.classList.contains('open')?b.scrollHeight+'px':'0'})}
+fit();addEventListener('resize',fit);
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script><script>
+(function(){var hero=document.getElementById('hero'),photo=document.getElementById('heroPhoto'),pts=[],raf;
+function render(){var now=Date.now();pts=pts.filter(function(p){return now-p.t<1400});
+ var mask=pts.map(function(p){var a=Math.max(0,1-(now-p.t)/1400),r=p.r*(0.7+0.5*a);return 'radial-gradient(circle '+r+'px at '+p.x+'px '+p.y+'px, rgba(0,0,0,'+a+') 0%, rgba(0,0,0,'+(a*.85)+') 55%, transparent 72%)'}).join(',');
+ photo.style.setProperty('--mask',mask||'radial-gradient(circle 0px at 50% 40%,#000 0,transparent 70%)');
+ if(pts.length)raf=requestAnimationFrame(render)}
+function add(e){var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ pts.push({x:x,y:y,r:Math.min(240,Math.max(130,r.width*.16)),t:Date.now()});
+ if(pts.length>26)pts.shift();cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+hero.addEventListener('pointermove',add);hero.addEventListener('pointerdown',add);
+// intro reveal sweep
+setTimeout(function(){var r=hero.getBoundingClientRect();for(var i=0;i<7;i++)(function(i){setTimeout(function(){pts.push({x:r.width*(.25+.09*i),y:r.height*.38,r:170,t:Date.now()});cancelAnimationFrame(raf);raf=requestAnimationFrame(render)},i*110)})(i)},500);
+})();
+</script>
+</body></html>
