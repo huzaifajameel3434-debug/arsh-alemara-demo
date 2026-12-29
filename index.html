@@ -166,20 +166,72 @@ footer{padding:70px 5vw 34px;overflow:hidden}
 .pinned-rail{overflow:visible!important;cursor:default}
 @media(max-width:820px){#cursorGlow{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 10 ANIMATION PRINCIPLES ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+.btn,.pcard,.tabs button,.xpanel,.arrows button,.pill{transition-timing-function:var(--ease)!important}
+.hero-chip{position:absolute;z-index:6;background:rgba(244,241,232,.92);color:var(--deep);font-weight:800;font-size:13px;padding:10px 18px;border-radius:99px;box-shadow:0 14px 34px rgba(29,51,32,.18);pointer-events:none}
+.chip1{top:24%;left:6%}.chip2{top:34%;right:9%}.chip3{top:52%;left:11%}
+  .hero-chip{animation:wiggle .9s var(--ease) both}
+ .chip2{animation-delay:.14s} .chip3{animation-delay:.28s}
+@keyframes wiggle{0%{transform:translateY(24px) rotate(-8deg) scale(.7);opacity:0}55%{transform:translateY(-8px) rotate(5deg) scale(1.08);opacity:1}75%{transform:rotate(-3deg)}100%{transform:none;opacity:1}}
+@keyframes squash{0%{transform:scale(1,1)}30%{transform:scale(1.18,.72)}55%{transform:scale(.88,1.16)}75%{transform:scale(1.06,.94)}100%{transform:scale(1,1)}}
+.squash{animation:squash .55s var(--ease)}
+.btn.booked{background:var(--green)!important;color:var(--lime)!important}
+/* staging */
+.rail.focus .pcard{filter:blur(2.5px) brightness(.68);opacity:.62}
+.rail.focus .pcard.hovered{filter:none;opacity:1;z-index:4;box-shadow:0 44px 90px rgba(29,51,32,.4)}
+.pcard{transition:transform .45s var(--ease),filter .45s var(--ease),opacity .45s var(--ease),box-shadow .45s var(--ease)}
+.save-btn{position:absolute;top:18px;left:18px;z-index:5;width:46px;height:46px;border-radius:50%;border:0;background:rgba(244,241,232,.94);font-size:20px;cursor:pointer;display:grid;place-items:center;transition:transform .25s var(--ease)}
+.save-btn:active{transform:scale(.82)}
+.save-btn.saved{background:var(--lime)}
+.burst-dot{position:absolute;z-index:6;width:9px;height:9px;border-radius:50%;pointer-events:none}
+.saved-tick{position:absolute;top:70px;left:18px;z-index:5;background:var(--lime);color:var(--deep);font-weight:900;font-size:12px;padding:6px 12px;border-radius:99px;opacity:0;transform:translateY(-8px) scale(.7);transition:.35s var(--ease)}
+.saved-tick.show{opacity:1;transform:none}
+/* pose-to-pose overlay */
+#projOverlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:4vw;visibility:hidden}
+#projOverlay .scrim{position:absolute;inset:0;background:rgba(18,30,20,.72);opacity:0;transition:opacity .45s var(--ease)}
+#projCard{position:relative;width:min(920px,94vw);max-height:90svh;overflow:auto;background:var(--cream);border-radius:32px;transform:scale(.55) translateY(90px) rotate(-3deg);opacity:0;transition:transform .6s var(--ease),opacity .45s var(--ease)}
+#projOverlay.open{visibility:visible}#projOverlay.open .scrim{opacity:1}
+#projOverlay.open #projCard{transform:none;opacity:1}
+#projCard img{width:100%;height:min(52svh,480px);object-fit:cover}
+.proj-body{padding:30px 36px 38px}.proj-body h3{font-size:clamp(32px,5vw,54px);letter-spacing:-.03em;margin:8px 0 12px}
+.proj-body p{line-height:1.65;opacity:.82;max-width:640px;margin-bottom:24px}
+#projClose{position:absolute;top:18px;right:18px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:var(--lime);font-size:20px;font-weight:900;cursor:pointer}
+/* follow-through drawer */
+#drawerScrim{position:fixed;inset:0;z-index:210;background:rgba(18,30,20,.55);opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+#drawerScrim.open{opacity:1;pointer-events:auto}
+#bookDrawer{position:fixed;top:0;right:0;z-index:211;height:100svh;width:min(430px,92vw);background:var(--deep);color:#eef3e6;padding:44px 36px;transform:translateX(105%);transition:transform .65s var(--ease);display:flex;flex-direction:column;gap:18px;box-shadow:-30px 0 80px rgba(0,0,0,.35)}
+#bookDrawer.open{transform:none}
+#bookDrawer h3{font-size:40px;letter-spacing:-.03em;line-height:1.05}
+#bookDrawer p{line-height:1.65;opacity:.85}
+.drawer-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 18px;font-weight:700;opacity:0;transform:translateX(70px);transition:.6s var(--ease)}
+#bookDrawer.open .drawer-item{opacity:1;transform:none}
+#bookDrawer.open .drawer-item:nth-of-type(1){transition-delay:.18s}#bookDrawer.open .drawer-item:nth-of-type(2){transition-delay:.3s}#bookDrawer.open .drawer-item:nth-of-type(3){transition-delay:.42s}
+#drawerClose{align-self:flex-end;width:46px;height:46px;border-radius:50%;border:0;background:var(--lime);font-size:19px;font-weight:900;cursor:pointer}
+/* arcs + snappy tabs */
+@keyframes arcMove{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(var(--arcx,14px),-16px) rotate(24deg)}100%{transform:translate(0,0) rotate(0)}}
+.arc-anim{animation:arcMove .55s var(--ease)}
+.fine .arrows button{transition:.3s var(--ease)}.fine .arrows button:active{transform:scale(.88)}
+.tabs button{transition:.18s var(--ease)}.tabs button:active{transform:scale(.92)}
+.fade-swap{animation-duration:.34s}
+/* paper plane */
+#plane{position:fixed;z-index:300;font-size:34px;pointer-events:none;opacity:0;will-change:transform}
+@media(max-width:820px){.chip2{display:none}.chip1{top:19%}.chip3{top:43%;left:6%}.hero-chip{font-size:12px;padding:8px 14px}}
 </style></head><body><div id="cursorGlow"></div>
 <nav id="nav"><a class="logo" href="#">ARSH AL EMARA<small>مكتب ارش العمارة للاستشارات الهندسية</small></a>
 <div class="links" id="links"><a href="#studio">Studio</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#services">Services</a></div>
-<a class="btn" href="#book">Book a site visit</a><button class="burger" onclick="document.getElementById('links').classList.toggle('open')">☰</button></nav>
+<a class="btn book-btn" href="#book">Book a site visit</a><button class="burger" onclick="document.getElementById('links').classList.toggle('open')">☰</button></nav>
 
 <header class="hero" id="hero">
 <div class="hero-bg"></div><div class="hero-photo" id="heroPhoto"></div>
-<div class="hero-hint">✦ Move / tap to reveal the build</div>
+<span class="hero-chip chip1">✦ Architecture</span><span class="hero-chip chip2">Interiors ✦</span><span class="hero-chip chip3">✦ Supervision</span><div class="hero-hint">✦ Move / tap to reveal the build</div>
 <div class="hero-bottom">
 <div>
 <p class="kicker">Engineering Consultancy · Riyadh</p>
 <h1>You have the land and the idea. <em>We design and build the rest.</em></h1>
 <p class="sub2">Arsh Al Emara — architecture, interiors and supervision, drawn around the way you live and work.</p>
-<div class="cta-row"><a class="btn dark" href="#book">Book a site visit →</a><a class="btn ghost" href="#projects">Explore projects</a></div>
+<div class="cta-row"><a class="btn dark book-btn" href="#book">Book a site visit →</a><a class="btn ghost" href="#projects">Explore projects</a></div>
 </div>
 <div class="hero-stats">
 <div class="big">★5.0<span>.</span></div>
@@ -216,17 +268,22 @@ footer{padding:70px 5vw 34px;overflow:hidden}
 <section class="cta" id="book"><div><h2>Planning to build? <em>Let us visit your site.</em></h2>
 <p class="sub" style="color:#dfe8d8">Tell us about your plot or project. We reply with next steps and a site-visit time.</p>
 <p style="margin-top:28px;line-height:1.8">📍 3142 Asir St, Dhahrat Laban, Riyadh 13782<br>📞 <a href="tel:+966508899153">+966 50 889 9153</a></p></div>
-<form onsubmit="event.preventDefault();this.innerHTML='<h3 style=font-size:28px>Shukran! ✓</h3><p style=opacity:.85>Your request is noted in this demo. In the live site it reaches the office on WhatsApp instantly.</p>'">
+<form id="bookForm">
 <input required placeholder="Your name"><input required placeholder="Phone / WhatsApp" type="tel">
 <select><option>New villa / home</option><option>Commercial building</option><option>Interior design</option><option>Renovation</option><option>Supervision only</option></select>
 <textarea rows="3" placeholder="Tell us about your plot or project…"></textarea>
-<button class="btn" type="submit">Book a site visit →</button></form></section>
+<button class="btn book-btn" type="submit">Book a site visit →</button></form></section>
 
 <footer><div class="watermark">ARSH AL EMARA</div>
 <div class="fgrid"><div><b>Arsh Al Emara Engineering Consultancy</b><br>مكتب ارش العمارة للاستشارات الهندسية<br>3142 Asir St, Dhahrat Laban, Riyadh 13782, Saudi Arabia</div>
 <div><a href="#studio">Studio</a><br><a href="#projects">Projects</a><br><a href="#process">Process</a><br><a href="#services">Services</a></div>
 <div><a href="tel:+966508899153">+966 50 889 9153</a><br><a href="https://www.google.com/maps/search/?api=1&query=24.6343676,46.5557547" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div>
 <p class="small">Website demo concept prepared for presentation. Project names and photos are samples (Unsplash, free licence) and do not depict the firm's actual projects. Business name, address and phone from public listings.</p></footer>
+
+<div id="projOverlay" aria-hidden="true"><div class="scrim" onclick="closeProj()"></div><div id="projCard"><button id="projClose" onclick="closeProj()" aria-label="Close">✕</button><img id="projImg" alt=""><div class="proj-body"><p class="cat" id="projCat" style="letter-spacing:.2em;font-weight:800;font-size:12px;opacity:.6;text-transform:uppercase"></p><h3 id="projName"></h3><p id="projDesc"></p><a class="btn dark book-btn" href="#book" onclick="closeProj()">Book a site visit →</a></div></div></div>
+<div id="drawerScrim" onclick="closeDrawer()"></div>
+<aside id="bookDrawer" aria-hidden="true"><button id="drawerClose" onclick="closeDrawer()" aria-label="Close">✕</button><p style="color:var(--lime);font-weight:900;letter-spacing:.2em;font-size:12px">BOOK A SITE VISIT</p><h3>We come to your plot.</h3><p>Tell us where it is and what you want to build. We sketch first ideas on site.</p><div class="drawer-item">📍 Dhahrat Laban, Riyadh</div><div class="drawer-item">📞 +966 50 889 9153</div><div class="drawer-item">★ 5.0 · 32 Google reviews</div><a class="btn" href="#book" onclick="closeDrawer()" style="justify-content:center;margin-top:auto">Fill the booking form →</a></aside>
+<div id="plane">✈️</div>
 
 <script>
 const U=id=>`https://images.unsplash.com/${id}?w=800&q=70`;
@@ -246,7 +303,7 @@ function goFine(i){cur=Math.max(0,Math.min(4,i));
  fcur.textContent=String(cur+1).padStart(2,'0');fline.style.width=((cur+1)/5*100)+'%'}
 document.querySelectorAll('.pcard').forEach(c=>{
  c.addEventListener('click',()=>goFine(+c.dataset.i));
- c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg) translateY(-6px)`});
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg) translateY(-6px) scale(1.045)`});
  c.addEventListener('pointerleave',()=>c.style.transform='')});
 let down=false,sx=0,sl=0,moved=false;
 rail.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('drag')});
@@ -411,6 +468,77 @@ if(desktop){
  (function loop(){gx+=(tx-gx)*.09;gy+=(ty-gy)*.09;glow.style.left=gx+'px';glow.style.top=gy+'px';requestAnimationFrame(loop)})();
 }
 addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+
+<script>
+(function(){
+// 1 SQUASH & STRETCH book buttons + 5 FOLLOW-THROUGH drawer
+const drawer=document.getElementById('bookDrawer'),scrim=document.getElementById('drawerScrim');
+window.closeDrawer=()=>{drawer.classList.remove('open');scrim.classList.remove('open')};
+function openDrawer(){drawer.classList.add('open');scrim.classList.add('open')}
+document.querySelectorAll('.book-btn').forEach(b=>{
+ if(b.type==='submit')return;
+ b.addEventListener('click',e=>{e.preventDefault();
+  b.classList.remove('squash');void b.offsetWidth;b.classList.add('squash');
+  const old=b.textContent;setTimeout(()=>{b.textContent='Booked ✓';b.classList.add('booked')},260);
+  setTimeout(openDrawer,420);
+  setTimeout(()=>{b.textContent=old;b.classList.remove('booked')},3600);});
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeProj()}});
+
+// 2 ANTICIPATION paper plane form submit
+const form=document.getElementById('bookForm'),plane=document.getElementById('plane');
+form.addEventListener('submit',e=>{e.preventDefault();
+ const btn=form.querySelector('button[type=submit]'),r=btn.getBoundingClientRect();
+ btn.classList.add('squash');setTimeout(()=>{btn.textContent='Booked ✓';btn.classList.add('booked')},260);
+ plane.style.left=(r.left+r.width/2)+'px';plane.style.top=r.top+'px';plane.style.opacity=1;
+ plane.animate([
+  {transform:'translate(0,0) rotate(0deg) scale(1)'},
+  {transform:'translate(-46px,26px) rotate(-24deg) scale(.82)',offset:.32},
+  {transform:'translate(38vw,-46vh) rotate(28deg) scale(1.25)',offset:.78},
+  {transform:'translate(62vw,-72vh) rotate(44deg) scale(.6)',opacity:0}
+ ],{duration:1050,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+ setTimeout(()=>{form.innerHTML='<h3 style="font-size:30px">Shukran! ✓</h3><p style="opacity:.85;line-height:1.65">Your request is noted in this demo. In the live site it reaches the office on WhatsApp instantly.</p>'},980);
+});
+
+// 3 STAGING + 4 POSE-TO-POSE + 10 EXAGGERATED SAVE
+const descs=['A courtyard home drawn around shade, privacy and family life. Sample project — replace with the firm\u2019s own work.',
+'Rooms planned for gatherings, with a majlis that opens to the garden. Sample project.',
+'A modern villa with deep overhangs for Riyadh sun. Sample project.',
+'Outdoor rooms, water and planting that cool the whole plot. Sample project.',
+'A civic pavilion with a shaded public hall. Sample project.'];
+const overlay=document.getElementById('projOverlay');
+window.closeProj=()=>overlay.classList.remove('open');
+document.querySelectorAll('.pcard').forEach((c,i)=>{
+ const save=document.createElement('button');save.className='save-btn';save.textContent='♡';save.setAttribute('aria-label','Save project');
+ const tickEl=document.createElement('span');tickEl.className='saved-tick';tickEl.textContent='Saved ✓';
+ c.append(save,tickEl);
+ save.addEventListener('click',e=>{e.stopPropagation();
+  const on=save.classList.toggle('saved');save.textContent=on?'♥':'♡';tickEl.classList.toggle('show',on);
+  save.animate([{transform:'scale(1)'},{transform:'scale(1.45) rotate(-10deg)'},{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'});
+  if(on)for(let j=0;j<12;j++){const d=document.createElement('i');d.className='burst-dot';
+   d.style.background=j%2?'#c8f169':'#fff';d.style.left='36px';d.style.top='36px';c.appendChild(d);
+   const a=j/12*Math.PI*2,dist=54+Math.random()*44;
+   d.animate([{transform:'translate(0,0) scale(1)',opacity:1},
+    {transform:`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px) scale(0)`,opacity:0}],
+    {duration:640,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>d.remove();}
+ });
+ c.addEventListener('pointerenter',()=>{rail.classList.add('focus');c.classList.add('hovered')});
+ c.addEventListener('pointerleave',()=>{rail.classList.remove('focus');c.classList.remove('hovered')});
+ c.addEventListener('click',()=>{if(typeof moved!=='undefined'&&moved)return;
+  setTimeout(()=>{projImg.src=c.querySelector('img').src;projName.textContent=projects[i][0];
+   projCat.textContent=projects[i][1];projDesc.textContent=descs[i];overlay.classList.add('open')},140)});
+});
+
+// 7 ARCS arrow buttons
+document.querySelectorAll('.fine .arrows button').forEach((b,i)=>{
+ b.addEventListener('click',()=>{b.style.setProperty('--arcx',i?'18px':'-18px');
+  b.classList.remove('arc-anim');void b.offsetWidth;b.classList.add('arc-anim')});
+});
+// 9 SNAPPY tabs handled in CSS (.18s) + squash pop
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+ b.animate([{transform:'scale(.9)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.22,1,.36,1)'})}));
 })();
 </script>
 </body></html>
