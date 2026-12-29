@@ -316,6 +316,14 @@ body.pl-lock .hero-chip{animation-play-state:paused}
 .team .card img{transition:scale .9s cubic-bezier(.22,1,.36,1)}
 .team .card:hover img{scale:1.06}
 @media(hover:none){.pcard:hover img{scale:1.13}.feat .card:hover{transform:none}}
+
+/* ===== NAV VISIBILITY FIX: never let GSAP stagger hide/translate the header =====
+   Paused hero timeline nav-from tween immediate-rendered the
+   nav off-screen until play; force it fixed + visible above hero/preloader. */
+#nav{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;z-index:1001!important;opacity:1!important;visibility:visible!important;transform:none!important;translate:none!important;clip-path:none!important}
+body.pl-lock #nav{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body:not(.pl-lock) #nav{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+body:has(#diagWipe.active) #nav,body:has(#bookDrawer.open) #nav,body:has(#projOverlay.open) #nav{z-index:60!important}
 </style></head><body class="pl-lock"><div id="preloader" title="Click to skip"><div class="pl-inner"><svg class="pl-svg" viewBox="0 0 640 360" aria-hidden="true"><path class="draw " pathLength="1" style="--d:0s" d="M36 312 H604"/><path class="draw " pathLength="1" style="--d:0.05s" d="M118 312 V182 H302 V312"/><path class="draw " pathLength="1" style="--d:0.18s" d="M102 182 H318"/><path class="draw " pathLength="1" style="--d:0.12s" d="M302 312 V132 H472 V312"/><path class="draw " pathLength="1" style="--d:0.26s" d="M286 132 H488"/><path class="draw thin" pathLength="1" style="--d:0.34s" d="M118 208 H302"/><path class="draw thin" pathLength="1" style="--d:0.4s" d="M158 312 V208 M204 312 V208 M250 312 V208"/><path class="draw fillwin" pathLength="1" style="--d:0.36s" d="M330 164 H444 V242 H330 Z"/><path class="draw thin" pathLength="1" style="--d:0.48s" d="M368 164 V242 M406 164 V242 M330 203 H444"/><path class="draw " pathLength="1" style="--d:0.52s" d="M384 312 V262 H422 V312"/><path class="draw thin" pathLength="1" style="--d:0.3s" d="M140 182 V150 H210 V182"/><path class="draw thin" pathLength="1" style="--d:0.58s" d="M486 312 H582 M498 326 H570"/><circle class="draw thin" pathLength="1" style="--d:.55s" cx="82" cy="238" r="30"/><path class="draw thin" pathLength="1" style="--d:.62s" d="M82 268 V312 M82 282 L64 264 M82 276 L100 258"/><circle class="draw" pathLength="1" style="--d:.6s" cx="545" cy="76" r="23"/><path class="draw thin" pathLength="1" style="--d:.7s" d="M545 38 V26 M545 126 V114 M507 76 H495 M595 76 H583 M518 49 L510 41 M572 49 L580 41"/><path class="draw faint" pathLength="1" style="--d:.72s" d="M118 338 H472 M118 330 V346 M472 330 V346 M295 330 V346"/></svg><div class="pl-name" aria-label="ARSH AL EMARA"><span style="--i:0">A</span><span style="--i:1">R</span><span style="--i:2">S</span><span style="--i:3">H</span><span class="sp"></span><span style="--i:5">A</span><span style="--i:6">L</span><span class="sp"></span><span style="--i:8">E</span><span style="--i:9">M</span><span style="--i:10">A</span><span style="--i:11">R</span><span style="--i:12">A</span></div><div class="pl-ar">مكتب ارش العمارة للاستشارات الهندسية</div><div class="pl-line"></div><div class="pl-kick">Engineering Consultancy · Riyadh</div></div></div><div id="diagWipe" aria-hidden="true"><div class="diag-inner"><span>Arsh Al Emara</span><b id="diagTitle">Studio</b><i></i></div></div>
 <nav id="nav"><a class="logo" href="#">ARSH AL EMARA<small>مكتب ارش العمارة للاستشارات الهندسية</small></a>
 <div class="links" id="links"><a href="#studio" data-ar="الاستوديو">Studio</a><a href="#projects" data-ar="المشاريع">Projects</a><a href="#process" data-ar="العملية">Process</a><a href="#services" data-ar="الخدمات">Services</a></div>
@@ -532,9 +540,10 @@ h1.innerHTML=h1.innerHTML.replace(/(<em>.*?<\/em>)|([^<]+)/g,(m,em,txt)=>{
  return em?`<em>${wrap(em.replace(/<\/?em>/g,''))}</em>`:wrap(txt);
 });
 
-// hero entrance stagger: nav -> headline -> sub -> buttons -> stats
+// hero entrance stagger: headline -> sub -> buttons -> stats
+// NOTE: nav is intentionally NOT animated here — a paused .from() on nav
+// immediate-renders it translated/transparent and it disappeared in hero.
 const heroTl=gsap.timeline({defaults:{ease:'power4.out'},paused:true})
- .from('nav',{y:-70,opacity:0,duration:1})
  .from('.hero-bg',{scale:1.18,duration:1.8,ease:'power2.out'},0)
  .from('.hero .kicker',{y:30,opacity:0,duration:.8},.3)
  .from('.hero h1 .word>span',{yPercent:115,rotate:4,duration:1,stagger:.055},.4)
@@ -543,7 +552,7 @@ const heroTl=gsap.timeline({defaults:{ease:'power4.out'},paused:true})
  .from('.hero-stats > *',{x:50,opacity:0,duration:.8,stagger:.12},'-=.7')
  .from('.hero-hint',{y:-24,opacity:0,duration:.6},'-=.5');
 let heroStarted=false;
-const startHero=()=>{if(heroStarted)return;heroStarted=true;heroTl.play();startCounters()};
+const startHero=()=>{if(heroStarted)return;heroStarted=true;gsap.set('#nav',{clearProps:'opacity,transform,translate,visibility'});heroTl.play();startCounters()};
 addEventListener('preloader:done',startHero,{once:true});
 setTimeout(startHero,1450); // fallback if preloader already gone
 
