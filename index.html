@@ -156,9 +156,6 @@ footer{padding:70px 5vw 34px;overflow:hidden}
 
 /* ===== HIGH LEVEL MOTION ===== */
 #cursorGlow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(circle,rgba(200,241,105,.28),rgba(200,241,105,0) 65%);transform:translate(-50%,-50%);mix-blend-mode:multiply;will-change:left,top}
-.marquee{overflow:hidden;background:var(--green);color:var(--cream);padding:20px 0;transform:rotate(-1.2deg) scale(1.02);margin:10px 0 -10px}
-.marquee-track{display:flex;gap:48px;width:max-content;white-space:nowrap;font-weight:900;letter-spacing:.08em;font-size:clamp(18px,2.4vw,30px);text-transform:uppercase;will-change:transform}
-.marquee-track span i{color:var(--lime);font-style:normal;margin-right:48px}
 .word{display:inline-block;overflow:hidden;vertical-align:bottom}
 .word>span{display:inline-block;will-change:transform}
 .clip-img{clip-path:inset(0 0 100% 0)}
@@ -269,7 +266,6 @@ body.pl-lock{overflow:hidden}
 </div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mqTrack"><span>Architecture<i>✦</i></span><span>Interiors<i>✦</i></span><span>Landscape<i>✦</i></span><span>Renovation<i>✦</i></span><span>3D Views<i>✦</i></span><span>Supervision<i>✦</i></span><span>Architecture<i>✦</i></span><span>Interiors<i>✦</i></span><span>Landscape<i>✦</i></span><span>Renovation<i>✦</i></span><span>3D Views<i>✦</i></span><span>Supervision<i>✦</i></span></div></div>
 <section id="studio"><p class="statement reveal">A home should be <span class="pill">Designed around you</span> drawn around the way you live. That is why we start on your plot, keep <span class="pill dark">One team, start to finish</span> on your project, and stay with you until the last brick is laid. <span class="pill">On-site every week</span></p></section>
 
 <section id="projects" class="fine" style="padding-top:20px">
@@ -416,10 +412,6 @@ gsap.to(cnt,{v:5,duration:1.8,delay:.7,ease:'power2.out',onUpdate:()=>big.innerH
 // hero parallax on scroll
 gsap.to('.hero-bg',{yPercent:14,scale:1.06,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('.hero-bottom',{y:-70,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-
-// marquee infinite
-const mq=document.getElementById('mqTrack');
-gsap.to(mq,{xPercent:-50,duration:22,ease:'none',repeat:-1});
 
 // section headings slide/clip reveal + generic reveals (override IO)
 document.querySelectorAll('.reveal').forEach(el=>{
